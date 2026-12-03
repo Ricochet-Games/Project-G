@@ -50,7 +50,10 @@ func _gui_input(event: InputEvent) -> void:
 		if not inventory_ui.is_holding_item:
 			if not inventory.slots[slot_index].item:
 				return
-			pick_up_stack()
+			if Input.is_key_pressed(KEY_ALT):
+				pick_up_half()
+			else: 
+				pick_up_stack()
 		elif inventory_ui.is_holding_item:
 			if inventory.slots[slot_index].item == inventory_ui.mouse_container.item:
 				fill_stack()
@@ -66,14 +69,37 @@ func _gui_input(event: InputEvent) -> void:
 		if not inventory_ui.is_holding_item:
 			if not inventory.slots[slot_index].item:
 				return
-			pick_up_half()
+				
+			open_item_context_menu()
 		elif inventory_ui.is_holding_item:
 			if inventory.slots[slot_index].item == inventory_ui.mouse_container.item or inventory.slots[slot_index].item == null:
 				place_one()
 			elif inventory.slots[slot_index].item:
 				swap_stack()
 			pass
+
+func open_item_context_menu() -> void:
+	inventory_ui.mouse_follow.item_slot_context_menu.close_item_menu()
+	inventory_ui.mouse_follow.item_slot_context_menu.open_item_menu(inventory.slots[slot_index].item)
 	
+	## What do I want in context menu?
+	## list needs to be dynamic and load based on what is availbale
+	
+	
+	
+	# - Drop item
+	# - Pick up item
+	# - Pick up half
+	# - Pick up one 
+	# - place item
+	# - eat
+	# - drink
+	# - cast
+	# - consume
+	pass
+
+
+
 func pick_up_stack() -> void:
 	inventory_ui.is_holding_item = true
 	inventory_ui.mouse_container.show()
@@ -139,22 +165,25 @@ func swap_stack() -> void:
 
 func _on_mouse_entered() -> void:
 	inventory_ui.is_hovering_item = true
+	inventory_ui.hovered_item = self
 	
 	if inventory.slots[slot_index].item == null or inventory_ui.mouse_container.item:
 		return
 	
-	inventory_ui.mouse_container.show_hover_name()
-	inventory_ui.mouse_container.set_hover_name(inventory.slots[slot_index].item.name)
+	inventory_ui.mouse_follow.show_hover_name()
+	inventory_ui.mouse_follow.set_hover_name(inventory.slots[slot_index].item.name)
 
 func _on_mouse_exited() -> void:
 	inventory_ui.is_hovering_item = false
-	inventory_ui.mouse_container.hide_hover_name()
+	inventory_ui.hovered_item = null
+	
+	inventory_ui.mouse_follow.hide_hover_name()
 
 func clear_mouse_container() -> void:
 		inventory_ui.is_holding_item = false
 		inventory_ui.mouse_container.clear()
-		inventory_ui.mouse_container.show_hover_name()
-		inventory_ui.mouse_container.set_hover_name(inventory.slots[slot_index].item.name)
+		inventory_ui.mouse_follow.show_hover_name()
+		inventory_ui.mouse_follow.set_hover_name(inventory.slots[slot_index].item.name)
 
 func shift_click() -> void:
 	var temp_item : InventoryItem = inventory.slots[slot_index].item

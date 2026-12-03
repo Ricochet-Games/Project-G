@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://61njcn6atx4e" path="res://Assets/UI/Inventory/mouse_container.gd" id="5_jdygk"]
 [ext_resource type="Texture2D" uid="uid://vwcwimkgp1u1" path="res://Assets/SpellCircle.png" id="6_8vbos"]
 [ext_resource type="Texture2D" uid="uid://o0ey1rt3fa0h" path="res://icon.svg" id="9_3ap8r"]
+[ext_resource type="Script" uid="uid://dr6q4rc7q0v47" path="res://Assets/UI/Inventory/ui_inventory_mouse_follow.gd" id="9_dyec0"]
+[ext_resource type="PackedScene" uid="uid://cfjboco0msr7n" path="res://Assets/UI/Inventory/item_slot_context_menu.tscn" id="9_i6s3r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stybw"]
 bg_color = Color(0.37036446, 0.37036452, 0.37036437, 1)
@@ -342,8 +344,16 @@ horizontal_alignment = 2
 [node name="Sprite2D" type="Sprite2D" parent="MouseContainer/Item" unique_id=443664708]
 texture = ExtResource("6_8vbos")
 
-[node name="Hover Name" type="Label" parent="MouseContainer" unique_id=1388082132]
-visible = false
+[node name="MouseFollow" type="Control" parent="." unique_id=1484513919 node_paths=PackedStringArray("hover_name", "item_slot_context_menu")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("9_dyec0")
+hover_name = NodePath("Hover Name")
+item_slot_context_menu = NodePath("ItemSlotContextMenu")
+
+[node name="Hover Name" type="Label" parent="MouseFollow" unique_id=1388082132]
 layout_mode = 0
 offset_left = 14.0
 offset_top = -11.0
@@ -351,3 +361,6 @@ offset_right = 91.0
 offset_bottom = 12.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_stybw")
 text = "TEST TEXT"
+
+[node name="ItemSlotContextMenu" parent="MouseFollow" unique_id=1370818260 instance=ExtResource("9_i6s3r")]
+layout_mode = 1

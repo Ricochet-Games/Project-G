@@ -15,6 +15,9 @@ extends Control
 @onready var equipment_inventory: Control = $EquipmentInventory
 @onready var crafting_inventory: Control = $CraftingInventory
 @onready var mouse_container: Control = $MouseContainer
+@onready var mouse_follow: Control = $MouseFollow
+
+
 @onready var player: Player = $"../.."
 
 enum InventoryState
@@ -30,6 +33,7 @@ var inventory_state : InventoryState = InventoryState.CLOSED
 var is_open : bool = false
 var is_holding_item : bool = false
 var is_hovering_item : bool = false
+var hovered_item : InventorySlotUI
 
 func _ready() -> void:	 	
 
@@ -113,6 +117,7 @@ func close() -> void:
 		mouse_container.clear()
 		is_holding_item = false
 	
+	mouse_follow.item_slot_context_menu.close_item_menu()
 	
 	$EquipmentInventory.hide()
 	$MainInventory.hide()

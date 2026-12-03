@@ -8,8 +8,9 @@ var amount : int
 
 @onready var label: Label = $Item/Label
 @onready var sprite_2d: Sprite2D = $Item/Sprite2D
+@onready var inventory: Control = $".."
 
-@onready var hover_name: Label = $"Hover Name"
+
 
 
 
@@ -22,7 +23,7 @@ func set_item(item: InventoryItem, amount: int)-> void:
 	self.item = item
 	self.amount = amount
 	
-	hide_hover_name()
+	inventory.mouse_follow.hide_hover_name()
 	refresh() 
 	
 @warning_ignore("shadowed_variable")
@@ -44,12 +45,3 @@ func refresh() -> void:
 	sprite_2d.texture = item.texture
 	label.text = str(amount)
 	pass
-
-func show_hover_name() -> void:
-	hover_name.show()
-
-func hide_hover_name() -> void:
-	hover_name.hide()
-
-func set_hover_name(item_name: String) -> void:
-	hover_name.text = item_name
