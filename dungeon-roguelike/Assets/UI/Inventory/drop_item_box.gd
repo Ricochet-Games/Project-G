@@ -17,6 +17,6 @@ func _gui_input(event: InputEvent) -> void:
 	elif event.button_index == MOUSE_BUTTON_RIGHT:
 		inventory_ui.spawn_dropped_item(mouse_container.item, 1)
 		mouse_container.remove_item(1)
-		if inventory_ui.mouse_container.amount == 0:
+		if inventory_ui.get_mouse_container_amount() == 0:
 			inventory_ui.is_holding_item = false
-			inventory_ui.mouse_container.clear()
+			inventory_ui.clear_mouse_container()

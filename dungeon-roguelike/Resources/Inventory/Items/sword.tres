@@ -8,5 +8,5 @@
 script = ExtResource("1_wl6xp")
 equipment_data = ExtResource("3_bhk56")
 texture = ExtResource("2_hxucy")
-max_stack_size = 1.0
+actions = Array[int]([2, 4, 5])
 metadata/_custom_type_script = "uid://06f2dog5xoae"

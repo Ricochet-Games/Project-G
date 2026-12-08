@@ -7,8 +7,14 @@ class_name InventorySlotUI
 
 @onready var item_visual: Sprite2D = $Control/ItemDisplay
 @onready var amount_text: Label = $Control/Label
-#var texture: Texture2D
+
 var inventory_ui : Control 
+
+
+
+
+
+
 
 func _ready() -> void:
 	mouse_entered.connect(_on_mouse_entered)
@@ -55,7 +61,7 @@ func _gui_input(event: InputEvent) -> void:
 			else: 
 				pick_up_stack()
 		elif inventory_ui.is_holding_item:
-			if inventory.slots[slot_index].item == inventory_ui.mouse_container.item:
+			if inventory.slots[slot_index].item == inventory_ui.get_mouse_container_item():
 				fill_stack()
 			
 			elif inventory.slots[slot_index].item:
@@ -72,7 +78,7 @@ func _gui_input(event: InputEvent) -> void:
 				
 			open_item_context_menu()
 		elif inventory_ui.is_holding_item:
-			if inventory.slots[slot_index].item == inventory_ui.mouse_container.item or inventory.slots[slot_index].item == null:
+			if inventory.slots[slot_index].item == inventory_ui.get_mouse_container_item() or inventory.slots[slot_index].item == null:
 				place_one()
 			elif inventory.slots[slot_index].item:
 				swap_stack()
@@ -102,27 +108,26 @@ func open_item_context_menu() -> void:
 
 func pick_up_stack() -> void:
 	inventory_ui.is_holding_item = true
-	inventory_ui.mouse_container.show()
-	inventory_ui.mouse_container.set_item(inventory.slots[slot_index].item, inventory.slots[slot_index].amount)
+	inventory_ui.set_mouse_container_item(inventory.slots[slot_index].item, inventory.slots[slot_index].amount)
 	
 	inventory.clear_slot(slot_index)
 
 func place_stack() -> void:
-	inventory.set_item_at_slot(slot_index, inventory_ui.mouse_container.item, inventory_ui.mouse_container.amount)
+	inventory.set_item_at_slot(slot_index, inventory_ui.get_mouse_container_item(), inventory_ui.get_mouse_container_amount())
 	clear_mouse_container()
 	
 func place_one() -> void:
 	if inventory.slots[slot_index].item and inventory.slots[slot_index].amount >= inventory.slots[slot_index].item.max_stack_size:
 		return
 	
-	if inventory_ui.mouse_container.item == inventory.slots[slot_index].item:
+	if inventory_ui.get_mouse_container_item() == inventory.slots[slot_index].item:
 		inventory.add_item_to_slot(slot_index, 1)
 	else:
-		inventory.set_item_at_slot(slot_index, inventory_ui.mouse_container.item, 1)
+		inventory.set_item_at_slot(slot_index, inventory_ui.get_mouse_container_item(), 1)
 	
-	inventory_ui.mouse_container.remove_item(1)
+	inventory_ui.set_mouse_container_amount(inventory_ui.get_mouse_container_amount() - 1)
 	
-	if inventory_ui.mouse_container.amount == 0:
+	if inventory_ui.get_mouse_container_amount() == 0:
 		clear_mouse_container()
 	
 func pick_up_half() -> void:
@@ -135,13 +140,12 @@ func pick_up_half() -> void:
 		return
 	
 	inventory_ui.is_holding_item = true
-	inventory_ui.mouse_container.show()
-	inventory_ui.mouse_container.set_item(inventory.slots[slot_index].item, half_stack)
+	inventory_ui.set_mouse_container_item(inventory.slots[slot_index].item, half_stack)
 	
 	inventory.remove_item_from_slot(slot_index, half_stack)
 	
 func fill_stack() -> void:
-	var hold_amount: int = inventory_ui.mouse_container.amount
+	var hold_amount: int = inventory_ui.get_mouse_container_amount()
 	var slot_amount: int = inventory.slots[slot_index].amount
 	var slot_item: InventoryItem = inventory.slots[slot_index].item
 
@@ -151,15 +155,15 @@ func fill_stack() -> void:
 	var amount_to_add: int = min(hold_amount, can_add)
 
 	inventory.add_item_to_slot(slot_index, amount_to_add)
-	inventory_ui.mouse_container.amount = hold_amount - amount_to_add
+	inventory_ui.set_mouse_container_amount(hold_amount - amount_to_add)
 
-	if inventory_ui.mouse_container.amount == 0:
+	if inventory_ui.get_mouse_container_amount() == 0:
 		clear_mouse_container()
 
 func swap_stack() -> void:
-	var item : InventoryItem = inventory_ui.mouse_container.item
-	var amount : int = inventory_ui.mouse_container.amount	
-	inventory_ui.mouse_container.set_item(inventory.slots[slot_index].item, inventory.slots[slot_index].amount)
+	var item : InventoryItem = inventory_ui.get_mouse_container_item()
+	var amount : int = inventory_ui.get_mouse_container_amount()
+	inventory_ui.set_mouse_container_item(inventory.slots[slot_index].item, inventory.slots[slot_index].amount)
 	inventory.clear_slot(slot_index)
 	inventory.set_item_at_slot(slot_index, item, amount)
 
@@ -167,23 +171,21 @@ func _on_mouse_entered() -> void:
 	inventory_ui.is_hovering_item = true
 	inventory_ui.hovered_item = self
 	
-	if inventory.slots[slot_index].item == null or inventory_ui.mouse_container.item:
+	if inventory.slots[slot_index].item == null or inventory_ui.get_mouse_container_item():
 		return
 	
-	inventory_ui.mouse_follow.show_hover_name()
-	inventory_ui.mouse_follow.set_hover_name(inventory.slots[slot_index].item.name)
+	inventory_ui.set_hover_label(inventory.slots[slot_index].item)
 
 func _on_mouse_exited() -> void:
 	inventory_ui.is_hovering_item = false
 	inventory_ui.hovered_item = null
 	
-	inventory_ui.mouse_follow.hide_hover_name()
-
+	inventory_ui.clear_hover_label()
+	
 func clear_mouse_container() -> void:
 		inventory_ui.is_holding_item = false
-		inventory_ui.mouse_container.clear()
-		inventory_ui.mouse_follow.show_hover_name()
-		inventory_ui.mouse_follow.set_hover_name(inventory.slots[slot_index].item.name)
+		inventory_ui.clear_mouse_container()
+		inventory_ui.set_hover_label(inventory.slots[slot_index].item)
 
 func shift_click() -> void:
 	var temp_item : InventoryItem = inventory.slots[slot_index].item

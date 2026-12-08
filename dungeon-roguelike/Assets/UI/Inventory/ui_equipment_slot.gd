@@ -4,7 +4,7 @@ class_name EquipmentSlotUI
 @export var equipment_type : EquipmentData.EquipmentType 
 
 func swap_stack()-> void:
-	var item : InventoryItem = inventory_ui.mouse_container.item
+	var item : InventoryItem = inventory_ui.get_mouse_container_item()
 	if not item is InventoryEquipment:
 		return
 	if not equipment_type == item.equipment_data.equipment_type:
@@ -12,7 +12,7 @@ func swap_stack()-> void:
 	super()
 	equip_weapon(item)
 func place_stack() -> void:
-	var item : InventoryItem = inventory_ui.mouse_container.item
+	var item : InventoryItem = inventory_ui.get_mouse_container_item()
 	if not item is InventoryEquipment:
 		return
 	if not equipment_type == item.equipment_data.equipment_type:
@@ -21,7 +21,7 @@ func place_stack() -> void:
 	equip_weapon(item)
 	
 func place_one() -> void:
-	var item : InventoryItem = inventory_ui.mouse_container.item
+	var item : InventoryItem = inventory_ui.get_mouse_container_item()
 	if not item is InventoryEquipment:
 		return
 	if not equipment_type == item.equipment_data.equipment_type:

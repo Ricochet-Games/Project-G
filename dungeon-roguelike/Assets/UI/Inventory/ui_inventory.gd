@@ -20,6 +20,19 @@ extends Control
 
 @onready var player: Player = $"../.."
 
+## I hate how much heavy lifting inventory_slots are doing
+## I plan to move the mouse_container logic to the this script
+## I can probably use a signal that passes the information
+## signal can be connected during init process
+
+## I can also move the pop up logic here
+## I should also move the hovered item name here
+## I *can* move all the clicking logic here but idk that would make this one big 
+## But the slots are already massive
+## maybe I make a utli script
+
+
+
 enum InventoryState
 {
 	CRAFTING,
@@ -158,3 +171,30 @@ func fast_deposit() -> void:
 			inv.remove_item_from_slot(slot_index, to_add)
 		
 		slot_index += 1
+
+
+func set_hover_label(item: InventoryItem) -> void:
+		mouse_follow.show_hover_name()
+		mouse_follow.set_hover_name(item.name)
+		
+func clear_hover_label() -> void:
+		mouse_follow.hide_hover_name()
+		mouse_follow.set_hover_name("")
+	
+		
+
+func get_mouse_container_item() -> InventoryItem:
+	return mouse_container.item
+
+func get_mouse_container_amount() -> int:
+	return mouse_container.amount
+	
+func set_mouse_container_item(item: InventoryItem, amount: int) -> void:
+	mouse_container.show()
+	mouse_container.set_item(item, amount)
+	
+func set_mouse_container_amount(amount: int) -> void:
+	mouse_container.amount = amount
+
+func clear_mouse_container() -> void:
+	mouse_container.clear()

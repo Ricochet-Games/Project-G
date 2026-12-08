@@ -11,5 +11,20 @@ func _input(event: InputEvent) -> void:
 				hide()
 			
 			
-			
-			#get_viewport().set_input_as_handled()
+func _ready() -> void:
+	id_pressed.connect(_on_item_selected)
+
+func _on_item_selected(id: int) -> void:
+	match id:
+		InventoryItem.ItemAction.PLACE:
+			print("PLACE")
+		InventoryItem.ItemAction.USE:
+			print("USE")
+		InventoryItem.ItemAction.DROP:
+			print("DROP")
+		InventoryItem.ItemAction.THROW:
+			print("THROW")
+		InventoryItem.ItemAction.EQUIP:
+			print("EQUIP")
+		InventoryItem.ItemAction.INSPECT:
+			print("INSPECT")

@@ -354,6 +354,7 @@ hover_name = NodePath("Hover Name")
 item_slot_context_menu = NodePath("ItemSlotContextMenu")
 
 [node name="Hover Name" type="Label" parent="MouseFollow" unique_id=1388082132]
+visible = false
 layout_mode = 0
 offset_left = 14.0
 offset_top = -11.0

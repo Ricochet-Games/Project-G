@@ -7,7 +7,8 @@ class_name InventoryItem
 @export var max_stack_size : int = 10
 @export var actions: Array[ItemAction]
 
-
+## Maybe fold place and throw into use rather than also having consume, eat, drink, etc
+## if item name is "throwing dagger" use is pretty straight forward
 enum ItemAction {
 	USE,
 	PLACE,
