@@ -1,7 +1,7 @@
 extends Control
 
 @export var hover_name: Label
-@export var item_slot_context_menu: ItemSlotContextMenu
+@export var item_slot_context_menu: ItemActionMenu
 
 func _process(_delta: float) -> void:
 	global_position = get_global_mouse_position()

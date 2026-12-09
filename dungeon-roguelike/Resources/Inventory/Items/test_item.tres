@@ -7,5 +7,5 @@
 script = ExtResource("1_kyiyq")
 name = "test_item"
 texture = ExtResource("2_dkn6m")
-actions = Array[int]([0, 5, 1, 5])
+actions = Array[int]([0, 5, 1, 2])
 metadata/_custom_type_script = "uid://dmcvuftpppx7o"

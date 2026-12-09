@@ -198,3 +198,9 @@ func set_mouse_container_amount(amount: int) -> void:
 
 func clear_mouse_container() -> void:
 	mouse_container.clear()
+	
+func open_item_menu(slot: InventorySlotUI, item: InventoryItem) -> void:
+	mouse_follow.item_slot_context_menu.open_item_menu(slot, item)
+	
+func close_item_menu() -> void:
+	mouse_follow.item_slot_context_menu.close_item_menu()

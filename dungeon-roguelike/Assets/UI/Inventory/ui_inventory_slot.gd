@@ -85,26 +85,8 @@ func _gui_input(event: InputEvent) -> void:
 			pass
 
 func open_item_context_menu() -> void:
-	inventory_ui.mouse_follow.item_slot_context_menu.close_item_menu()
-	inventory_ui.mouse_follow.item_slot_context_menu.open_item_menu(inventory.slots[slot_index].item)
-	
-	## What do I want in context menu?
-	## list needs to be dynamic and load based on what is availbale
-	
-	
-	
-	# - Drop item
-	# - Pick up item
-	# - Pick up half
-	# - Pick up one 
-	# - place item
-	# - eat
-	# - drink
-	# - cast
-	# - consume
-	pass
-
-
+	inventory_ui.close_item_menu()
+	inventory_ui.open_item_menu(self, inventory.slots[slot_index].item)
 
 func pick_up_stack() -> void:
 	inventory_ui.is_holding_item = true

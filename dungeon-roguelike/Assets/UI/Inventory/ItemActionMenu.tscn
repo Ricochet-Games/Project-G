@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cfjboco0msr7n"]
 
-[ext_resource type="Script" uid="uid://dknx5s3gwjlta" path="res://Assets/UI/Inventory/item_slot_context_menu.gd" id="1_7cifc"]
-[ext_resource type="Script" uid="uid://r1ig4t3vl3h0" path="res://Assets/UI/Inventory/test.gd" id="2_q0moc"]
+[ext_resource type="Script" uid="uid://dknx5s3gwjlta" path="res://Assets/UI/Inventory/item_action_menu.gd" id="1_n0mfl"]
+[ext_resource type="Script" uid="uid://r1ig4t3vl3h0" path="res://Assets/UI/Inventory/item_action_menu_input.gd" id="2_n0mfl"]
 
-[node name="ItemSlotContextMenu" type="Control" unique_id=1370818260 node_paths=PackedStringArray("item_popup")]
+[node name="ItemActionMenu" type="Control" unique_id=1370818260 node_paths=PackedStringArray("item_popup")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_7cifc")
+script = ExtResource("1_n0mfl")
 item_popup = NodePath("PopupMenu")
 
 [node name="PopupMenu" type="PopupMenu" parent="." unique_id=1053378941]
@@ -28,4 +28,4 @@ item_1/disabled = true
 item_1/separator = true
 item_2/text = "eeee"
 item_2/id = 2
-script = ExtResource("2_q0moc")
+script = ExtResource("2_n0mfl")
