@@ -146,11 +146,12 @@ func close() -> void:
 func spawn_dropped_item(item: InventoryItem, amount: int) -> void:
 	player.item_pool.spawn_item(player.global_position, item, amount)
 	
-func find_typed_slot(type: EquipmentData.EquipmentType) -> EquipmentSlotUI:
-	for slot : InventorySlotUI in extra_slots:
+func find_typed_slots(type: EquipmentData.EquipmentType) -> Array[EquipmentSlotUI]:
+	var slots : Array[EquipmentSlotUI]
+	for slot : EquipmentSlotUI in extra_slots:
 		if slot.equipment_type == type:
-			return slot
-	return null
+			slots.append(slot)
+	return slots
 	
 func fast_deposit() -> void:
 	# Needs a from inventory and a to inventory
