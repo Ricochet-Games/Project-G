@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://c5yh5gydiwgvc"]
 
+[ext_resource type="PackedScene" uid="uid://dj70arsqsdr3s" path="res://Assets/chest.tscn" id="1_2700f"]
 [ext_resource type="Script" uid="uid://dmcvuftpppx7o" path="res://Resources/Inventory/inventory_item.gd" id="1_kyiyq"]
 [ext_resource type="Texture2D" uid="uid://cwyrx3vft4164" path="res://Assets/UI/Inventory/test_item.png" id="2_dkn6m"]
 
@@ -8,4 +9,5 @@ script = ExtResource("1_kyiyq")
 name = "test_item"
 texture = ExtResource("2_dkn6m")
 actions = Array[int]([0, 5, 1, 2])
+placeable_scene = ExtResource("1_2700f")
 metadata/_custom_type_script = "uid://dmcvuftpppx7o"

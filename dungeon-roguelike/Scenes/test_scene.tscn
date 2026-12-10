@@ -19,7 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://chj3nvrekk2ix" path="res://Assets/Column2.glb" id="16_i0miu"]
 [ext_resource type="PackedScene" uid="uid://ccvkuiwglpwft" path="res://Assets/Path.glb" id="17_6bfml"]
 [ext_resource type="PackedScene" uid="uid://ce8jgd4aswh0j" path="res://Assets/PathCenter.glb" id="18_0g4ye"]
-[ext_resource type="Script" uid="uid://bo2qgmqiv2r4c" path="res://Scenes/follow_mouse.gd" id="19_6bfml"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_hb2xm"]
 vertices = PackedVector3Array(-0.093135834, -0.27356073, -1.6833715, -0.093135834, -0.27356073, -1.1833715, 0.40686417, -0.27356073, -0.93337154, 1.4068642, -0.27356073, -1.4333715, 1.6568642, -0.27356073, -2.9333715, 8.656864, -0.27356073, 4.5666285, 0.40686417, -0.073560745, 0.066628456, 1.5854359, -0.27356073, 0.709486, -6.843136, -0.27356073, -6.9333715, -2.3431358, -0.27356073, -2.9333715, -2.0931358, -0.27356073, -3.4333715, 13.406864, -0.27356073, 0.066628456, 13.406864, -0.27356073, -0.43337154, 0.15686417, -0.27356073, -13.683372, -0.34313583, -0.27356073, -13.683372, -0.84313583, -0.27356073, -1.1833715, -2.0931358, -0.27356073, -1.6833715, -0.34313583, -0.27356073, 0.81662846, -1.5931358, -0.27356073, 0.56662846, -13.593136, -0.27356073, 0.066628456, -0.34313583, -0.27356073, 13.316628, 0.15686417, -0.27356073, 13.316628, -1.5931358, -0.27356073, -0.43337154, -13.593136, -0.27356073, -0.43337154)
@@ -198,10 +197,6 @@ material = SubResource("ShaderMaterial_ii5jo")
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_hb2xm"]
 
 [sub_resource type="Compositor" id="Compositor_ak5v8"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_bai2n"]
-radius = 1.0
-height = 2.0
 
 [node name="test_scene" type="Node3D" unique_id=2004884040]
 
@@ -393,16 +388,3 @@ transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -4.1338577, -0.08077
 
 [node name="Crafting" parent="." unique_id=1443325700 instance=ExtResource("13_tnimv")]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -2.3885512, -0.19011012, 1.2862601)
-
-[node name="Node3D" type="Node3D" parent="." unique_id=575275967 node_paths=PackedStringArray("player")]
-script = ExtResource("19_6bfml")
-player = NodePath("../Player")
-height_offset = -0.35
-mouse_y_offset = 0.0
-
-[node name="Small Sphere" type="Node3D" parent="Node3D" unique_id=1895426728]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0.125, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/Small Sphere" unique_id=209183694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("SphereMesh_bai2n")

@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://0el5hcmqo0x2" path="res://Resources/Inventory/inventory.gd" id="13_vskfa"]
 [ext_resource type="PackedScene" uid="uid://yo5eyyn0chws" path="res://Assets/UI/Spellcasting/spell_casting_ui.tscn" id="15_r8fok"]
 [ext_resource type="PackedScene" uid="uid://r0mlbj20h3xw" path="res://Entities/caster_component.tscn" id="16_nhbkt"]
+[ext_resource type="Script" uid="uid://bo2qgmqiv2r4c" path="res://Scenes/object_placer.gd" id="16_pjcup"]
 [ext_resource type="PackedScene" uid="uid://caudx745hd3sg" path="res://UI/hud_ui.tscn" id="16_vskfa"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lu8i8"]
@@ -53,6 +54,8 @@ size = Vector2(2, 2)
 albedo_color = Color(0.5549274, 0.41480064, 1, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_yguum"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_nhbkt"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1931111436 node_paths=PackedStringArray("health_component", "attack_compontent", "stamina_component", "mana_component", "interact_component", "sub_viewport_container", "inv", "camera") groups=["Player"]]
 script = ExtResource("1_4flbx")
@@ -199,9 +202,10 @@ shape = SubResource("SphereShape3D_yguum")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=371865371]
 
-[node name="InventoryUI" parent="CanvasLayer" unique_id=2006837540 node_paths=PackedStringArray("inv", "equipment_inv") instance=ExtResource("6_iplt1")]
+[node name="InventoryUI" parent="CanvasLayer" unique_id=2006837540 node_paths=PackedStringArray("inv", "equipment_inv", "object_placer") instance=ExtResource("6_iplt1")]
 inv = NodePath("../../Inventory")
 equipment_inv = NodePath("../../Inventory/EquipmentInventory")
+object_placer = NodePath("../../ObjectPlacer")
 
 [node name="SpellCastingUI" parent="CanvasLayer" unique_id=545222661 instance=ExtResource("15_r8fok")]
 visible = false
@@ -213,6 +217,18 @@ player = NodePath("../..")
 [node name="CasterComponent" parent="." unique_id=358663077 node_paths=PackedStringArray("spell_manager") instance=ExtResource("16_nhbkt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42556766, 0, 0)
 spell_manager = NodePath("../CanvasLayer/SpellCastingUI")
+
+[node name="ObjectPlacer" type="Node3D" parent="." unique_id=2138480876 node_paths=PackedStringArray("player")]
+top_level = true
+script = ExtResource("16_pjcup")
+player = NodePath("..")
+height_offset = -0.35
+mouse_y_offset = 0.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObjectPlacer" unique_id=1343888425]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+visible = false
+mesh = SubResource("BoxMesh_nhbkt")
 
 [connection signal="area_entered" from="ItemPickupComponent" to="ItemPickupComponent" method="_on_area_entered"]
 [connection signal="area_exited" from="ItemPickupComponent" to="ItemPickupComponent" method="_on_area_exited"]

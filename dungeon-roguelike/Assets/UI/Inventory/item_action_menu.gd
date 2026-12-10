@@ -55,6 +55,7 @@ func close_item_menu() -> void:
 func on_item_selected(id: int) -> void:
 	match id:
 		InventoryItem.ItemAction.PLACE:
+			inventory_ui.show_object_placer(selected_slot)
 			print("PLACE")
 			
 		InventoryItem.ItemAction.USE:
@@ -65,6 +66,7 @@ func on_item_selected(id: int) -> void:
 			print("DROP")
 			inventory_ui.spawn_dropped_item(selected_item, selected_slot.inventory.slots[selected_slot.slot_index].amount)
 			selected_slot.inventory.clear_slot(selected_slot.slot_index)
+		
 		InventoryItem.ItemAction.EQUIP:
 			if selected_slot.inventory == inventory_ui.inv: ## if NOT equipped
 				if selected_item is InventoryEquipment:
@@ -78,10 +80,5 @@ func on_item_selected(id: int) -> void:
 				selected_slot.inventory.clear_slot(selected_slot.slot_index)
 				inventory_ui.inv.insert(selected_item, 1)
 		
-	
-
-			
-			
-			print("UN/EQUIP")
 		InventoryItem.ItemAction.INSPECT:
 			print("INSPECT")

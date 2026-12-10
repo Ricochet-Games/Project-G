@@ -19,6 +19,7 @@ extends Control
 
 
 @onready var player: Player = $"../.."
+@export var object_placer : ObjectPlacer
 
 ## I hate how much heavy lifting inventory_slots are doing
 ## I plan to move the mouse_container logic to the this script
@@ -38,6 +39,7 @@ enum InventoryState
 	CRAFTING,
 	CHEST,
 	MAIN,
+	PLACING_ITEM,
 	CLOSED,
 }
 
@@ -181,8 +183,6 @@ func set_hover_label(item: InventoryItem) -> void:
 func clear_hover_label() -> void:
 		mouse_follow.hide_hover_name()
 		mouse_follow.set_hover_name("")
-	
-		
 
 func get_mouse_container_item() -> InventoryItem:
 	return mouse_container.item
@@ -205,3 +205,32 @@ func open_item_menu(slot: InventorySlotUI, item: InventoryItem) -> void:
 	
 func close_item_menu() -> void:
 	mouse_follow.item_slot_context_menu.close_item_menu()
+
+func show_object_placer(slot : InventorySlotUI) -> void:
+	close()
+	inventory_state = InventoryState.PLACING_ITEM
+	object_placer.start_placement(slot)
+	pass
+	
+func hide_object_placer() -> void:
+	object_placer.hide_outline()
+	pass
+
+
+func _input(event: InputEvent) -> void:
+	if event is not InputEventMouseButton or !event.pressed:
+		return
+
+	if inventory_state != InventoryState.PLACING_ITEM:
+		return
+
+	if event.button_index == MOUSE_BUTTON_RIGHT:
+		hide_object_placer()
+		open_inventory()
+		print("canceled item placement")
+
+	elif event.button_index == MOUSE_BUTTON_LEFT:
+		print("placed item")
+		object_placer.place_in_world()
+		hide_object_placer()
+		open_inventory()
