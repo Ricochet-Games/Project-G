@@ -66,11 +66,11 @@ void vertex() {
 	mat3 spherical_billboard = mat3(cam_x, cam_y, cam_z);
 	vec3 billboarded_vertex = spherical_billboard * VERTEX;
 
-    vec3 instance_origin = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-    vec3 world_position = instance_origin + billboarded_vertex;
-    POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(world_position, 1.0);
+	vec3 instance_origin = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	vec3 world_position = instance_origin + billboarded_vertex;
+	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(world_position, 1.0);
 
-    NORMAL = (MODEL_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
+	NORMAL = (MODEL_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
 	
 	// toon shader
 	vertex_pos = VERTEX;
@@ -147,7 +147,7 @@ void light() {
 		vec3 H = normalize(LIGHT + VIEW);
 		float NdotH = dot(NORMAL, H);
 		float specular_amount = max(pow(NdotH, specular_shininess*specular_shininess), 0.0f)
-							    * texture(specular_map, UV).r
+								* texture(specular_map, UV).r
 								* attenuation;
 		specular_amount = split_specular(specular_amount);
 		SPECULAR_LIGHT += specular_strength * specular_amount * LIGHT_COLOR;

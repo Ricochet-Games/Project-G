@@ -115,7 +115,7 @@ void light() {
 		vec3 H = normalize(LIGHT + VIEW);
 		float NdotH = dot(NORMAL, H);
 		float specular_amount = max(pow(NdotH, specular_shininess*specular_shininess), 0.0f)
-							    * texture(specular_map, UV).r
+								* texture(specular_map, UV).r
 								* attenuation;
 		specular_amount = split_specular(specular_amount);
 		SPECULAR_LIGHT += specular_strength * specular_amount * LIGHT_COLOR;
