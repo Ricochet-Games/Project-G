@@ -1,8 +1,8 @@
 extends Area3D
 class_name InteractComponent
 
-var interactables: Array[Area3D] = []
-var closest_interactable: Area3D = null
+var interactables: Array[Node3D] = []
+var closest_interactable: Node3D = null
 @onready var player: Player = $".."
 
 func _process(_delta: float) -> void:
@@ -22,16 +22,17 @@ func interact() -> void:
 		
 
 
-func _on_area_entered(area: Area3D) -> void:
+func _on_area_entered(node: Node3D) -> void:
 	# Add object to the array if they enter the area
-	if area.is_in_group("Interactable"):
-		interactables.append(area)
+	print(node.get_parent_node_3d())
+	if node.get_parent_node_3d().is_in_group("Interactable"):
+		interactables.append(node.get_parent_node_3d())
 
-func _on_area_exited(area: Area3D) -> void:
+func _on_area_exited(node: Node3D) -> void:
 	# Remove object from array if they exit the area
-	if area.is_in_group("Interactable"):
-		interactables.erase(area)
-		if closest_interactable == area:
+	if node.is_in_group("Interactable"):
+		interactables.erase(node)
+		if closest_interactable == node:
 			closest_interactable = null
 
 

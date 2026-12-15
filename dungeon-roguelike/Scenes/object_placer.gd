@@ -49,8 +49,9 @@ func start_placement(slot : InventorySlotUI) -> void:
 	
 	current_slot = slot
 	follow_mouse = true
-	#current_object.show()
-	pass
+	
+	current_object.body_entered.connect(_on_body_entered)
+
 
 func place_in_world() -> void:
 	if current_object == null or current_slot == null:
@@ -77,3 +78,8 @@ func hide_outline() -> void:
 
 	current_object = null
 	current_slot = null
+	
+	
+	
+func _on_body_entered(body: Node3D) -> void:
+	pass

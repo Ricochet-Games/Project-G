@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c1m5iw6bjj5gd" path="res://Assets/chest.gd" id="1_vxi8x"]
 [ext_resource type="Script" uid="uid://0el5hcmqo0x2" path="res://Resources/Inventory/inventory.gd" id="2_qted4"]
+[ext_resource type="Script" uid="uid://qt7008tkaau0" path="res://Assets/interactable.gd" id="3_qted4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vxi8x"]
 albedo_color = Color(0.29355896, 0.14190644, 0, 1)
@@ -11,19 +12,23 @@ material = SubResource("StandardMaterial3D_vxi8x")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vxi8x"]
 
-[node name="Chest" type="Area3D" unique_id=382191950 groups=["Interactable"]]
+[node name="Chest" type="Node3D" unique_id=1907678049 node_paths=PackedStringArray("interactable") groups=["Interactable"]]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 script = ExtResource("1_vxi8x")
+interactable = NodePath("Interactable")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1349080471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 mesh = SubResource("BoxMesh_qted4")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1396626610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_vxi8x")
-
 [node name="Inventory" type="Node" parent="." unique_id=302510738]
 script = ExtResource("2_qted4")
 inv_size = 30
 metadata/_custom_type_script = "uid://0el5hcmqo0x2"
+
+[node name="Interactable" type="Area3D" parent="." unique_id=252480673]
+script = ExtResource("3_qted4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=1396626610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_vxi8x")
