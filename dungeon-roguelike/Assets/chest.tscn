@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dj70arsqsdr3s"]
 
 [ext_resource type="Script" uid="uid://c1m5iw6bjj5gd" path="res://Assets/chest.gd" id="1_vxi8x"]
-[ext_resource type="Script" uid="uid://0el5hcmqo0x2" path="res://Resources/Inventory/inventory.gd" id="2_qted4"]
+[ext_resource type="Script" uid="uid://0el5hcmqo0x2" path="res://Scripts/inventory.gd" id="2_qted4"]
 [ext_resource type="Script" uid="uid://qt7008tkaau0" path="res://Assets/interactable.gd" id="3_qted4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vxi8x"]

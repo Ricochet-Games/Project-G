@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4loax645yjo7"]
 
 [ext_resource type="PackedScene" uid="uid://dskimq7aam0br" path="res://Entities/Player/player.tscn" id="1_hb2xm"]
-[ext_resource type="Script" uid="uid://budbyqxea2u42" path="res://Scenes/item_pool.gd" id="1_tnimv"]
+[ext_resource type="Script" uid="uid://budbyqxea2u42" path="res://Scripts/item_pool.gd" id="1_tnimv"]
 [ext_resource type="PackedScene" uid="uid://c74a34oy8qd0" path="res://Entities/EnemyDebug/EnemyDebug.tscn" id="3_50ct6"]
 [ext_resource type="Resource" uid="uid://bce5fsicsrwnp" path="res://Resources/Inventory/Items/sword.tres" id="3_ibmi3"]
 [ext_resource type="Shader" uid="uid://dqg2a5ev3rm4c" path="res://Shaders/ToonShader.gdshader" id="4_hb2xm"]
@@ -15,10 +15,10 @@
 [ext_resource type="PackedScene" uid="uid://bt8gq4gwbsvh1" path="res://Combat/Hitboxes/Sword_Small_Slash_BH.tscn" id="10_yglu3"]
 [ext_resource type="PackedScene" uid="uid://dj70arsqsdr3s" path="res://Assets/chest.tscn" id="13_4blnk"]
 [ext_resource type="PackedScene" uid="uid://7yvson0ld7jm" path="res://Assets/crafting.tscn" id="13_tnimv"]
-[ext_resource type="PackedScene" uid="uid://bbnshveandssl" path="res://Assets/Column1.glb" id="15_4qg1e"]
-[ext_resource type="PackedScene" uid="uid://chj3nvrekk2ix" path="res://Assets/Column2.glb" id="16_i0miu"]
-[ext_resource type="PackedScene" uid="uid://ccvkuiwglpwft" path="res://Assets/Path.glb" id="17_6bfml"]
-[ext_resource type="PackedScene" uid="uid://ce8jgd4aswh0j" path="res://Assets/PathCenter.glb" id="18_0g4ye"]
+[ext_resource type="PackedScene" uid="uid://bbnshveandssl" path="res://Assets/World/Column1.glb" id="15_4qg1e"]
+[ext_resource type="PackedScene" uid="uid://chj3nvrekk2ix" path="res://Assets/World/Column2.glb" id="16_i0miu"]
+[ext_resource type="PackedScene" uid="uid://ccvkuiwglpwft" path="res://Assets/World/Path.glb" id="17_6bfml"]
+[ext_resource type="PackedScene" uid="uid://ce8jgd4aswh0j" path="res://Assets/World/PathCenter.glb" id="18_0g4ye"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_hb2xm"]
 vertices = PackedVector3Array(-0.093135834, -0.27356073, -1.6833715, -0.093135834, -0.27356073, -1.1833715, 0.40686417, -0.27356073, -0.93337154, 1.4068642, -0.27356073, -1.4333715, 1.6568642, -0.27356073, -2.9333715, 8.656864, -0.27356073, 4.5666285, 0.40686417, -0.073560745, 0.066628456, 1.5854359, -0.27356073, 0.709486, -6.843136, -0.27356073, -6.9333715, -2.3431358, -0.27356073, -2.9333715, -2.0931358, -0.27356073, -3.4333715, 13.406864, -0.27356073, 0.066628456, 13.406864, -0.27356073, -0.43337154, 0.15686417, -0.27356073, -13.683372, -0.34313583, -0.27356073, -13.683372, -0.84313583, -0.27356073, -1.1833715, -2.0931358, -0.27356073, -1.6833715, -0.34313583, -0.27356073, 0.81662846, -1.5931358, -0.27356073, 0.56662846, -13.593136, -0.27356073, 0.066628456, -0.34313583, -0.27356073, 13.316628, 0.15686417, -0.27356073, 13.316628, -1.5931358, -0.27356073, -0.43337154, -13.593136, -0.27356073, -0.43337154)

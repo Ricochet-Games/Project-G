@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bbnshveandssl"
-path="res://.godot/imported/Column1.glb-e85398eb50cfe9de0bb41f030a1e5e40.scn"
+path="res://.godot/imported/Column1.glb-1de1fb5941eef4d4196c626b5a8873e8.scn"
 
 [deps]
 
-source_file="res://Assets/Column1.glb"
-dest_files=["res://.godot/imported/Column1.glb-e85398eb50cfe9de0bb41f030a1e5e40.scn"]
+source_file="res://Assets/World/Column1.glb"
+dest_files=["res://.godot/imported/Column1.glb-1de1fb5941eef4d4196c626b5a8873e8.scn"]
 
 [params]
 
@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
@@ -43,7 +44,7 @@ _subresources={
 "materials": {
 "fallback Material": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Assets/Column1_Material.tres",
+"use_external/fallback_path": "res://Assets/World/Column1_Material.tres",
 "use_external/path": "uid://7unn161okkco"
 }
 }

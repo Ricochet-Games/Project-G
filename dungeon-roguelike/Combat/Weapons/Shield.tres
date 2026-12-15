@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://y1rcl3gq0le8"]
 
-[ext_resource type="Script" uid="uid://b7xlc3nwlnrc3" path="res://Combat/attack_skill_data.gd" id="1_g5620"]
-[ext_resource type="Script" uid="uid://d37us7ig17og3" path="res://Combat/attack_data.gd" id="2_vdcax"]
-[ext_resource type="Script" uid="uid://cukfb368ajudm" path="res://Combat/weapon_data.gd" id="3_lh4wr"]
+[ext_resource type="Script" uid="uid://b7xlc3nwlnrc3" path="res://Combat/Scripts/attack_skill_data.gd" id="1_g5620"]
+[ext_resource type="Script" uid="uid://d37us7ig17og3" path="res://Combat/Scripts/attack_data.gd" id="2_vdcax"]
+[ext_resource type="Script" uid="uid://cukfb368ajudm" path="res://Combat/Scripts/weapon_data.gd" id="3_lh4wr"]
 [ext_resource type="Resource" uid="uid://dki7hbt3aivqw" path="res://Combat/Blocks/ShieldData.tres" id="3_vdcax"]
 
 [resource]

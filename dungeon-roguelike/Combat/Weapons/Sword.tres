@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dukf8jb2ys1yc"]
 
-[ext_resource type="Script" uid="uid://d37us7ig17og3" path="res://Combat/attack_data.gd" id="1_bhmed"]
+[ext_resource type="Script" uid="uid://d37us7ig17og3" path="res://Combat/Scripts/attack_data.gd" id="1_bhmed"]
 [ext_resource type="Resource" uid="uid://24irttm2prap" path="res://Combat/Attacks/Sword_Small_Slash.tres" id="3_bhmed"]
 [ext_resource type="Resource" uid="uid://cqwukmnuv51dl" path="res://Combat/Attacks/Sword_Big_Slash.tres" id="4_hhwdq"]
-[ext_resource type="Script" uid="uid://cukfb368ajudm" path="res://Combat/weapon_data.gd" id="4_mwrtn"]
-[ext_resource type="Script" uid="uid://c3n2f0tq5awdn" path="res://Combat/block_data.gd" id="5_hhwdq"]
-[ext_resource type="Script" uid="uid://b7xlc3nwlnrc3" path="res://Combat/attack_skill_data.gd" id="5_nbefj"]
+[ext_resource type="Script" uid="uid://cukfb368ajudm" path="res://Combat/Scripts/weapon_data.gd" id="4_mwrtn"]
+[ext_resource type="Script" uid="uid://c3n2f0tq5awdn" path="res://Combat/Scripts/block_data.gd" id="5_hhwdq"]
+[ext_resource type="Script" uid="uid://b7xlc3nwlnrc3" path="res://Combat/Scripts/attack_skill_data.gd" id="5_nbefj"]
 
 [sub_resource type="Resource" id="Resource_yglu3"]
 script = ExtResource("5_hhwdq")

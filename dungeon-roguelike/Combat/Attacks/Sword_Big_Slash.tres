@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cqwukmnuv51dl"]
 
-[ext_resource type="Script" uid="uid://d37us7ig17og3" path="res://Combat/attack_data.gd" id="1_7wpt2"]
+[ext_resource type="Script" uid="uid://d37us7ig17og3" path="res://Combat/Scripts/attack_data.gd" id="1_7wpt2"]
 [ext_resource type="PackedScene" uid="uid://dsrdjx8ul7h4t" path="res://Combat/Hitboxes/Sword_Big_Slash_HB.tscn" id="1_mxtw5"]
 
 [resource]
