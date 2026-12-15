@@ -50,7 +50,7 @@ func start_placement(slot : InventorySlotUI) -> void:
 	current_slot = slot
 	follow_mouse = true
 	
-	current_object.body_entered.connect(_on_body_entered)
+#	current_object.body_entered.connect(_on_body_entered)
 
 
 func place_in_world() -> void:
