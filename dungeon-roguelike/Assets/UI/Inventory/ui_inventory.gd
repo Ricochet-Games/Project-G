@@ -227,10 +227,8 @@ func _input(event: InputEvent) -> void:
 	if event.button_index == MOUSE_BUTTON_RIGHT:
 		hide_object_placer()
 		open_inventory()
-		print("canceled item placement")
 
 	elif event.button_index == MOUSE_BUTTON_LEFT:
-		print("placed item")
-		object_placer.place_in_world()
-		hide_object_placer()
-		open_inventory()
+		if object_placer.can_place_in_world():
+			object_placer.place_in_world()
+			open_inventory()

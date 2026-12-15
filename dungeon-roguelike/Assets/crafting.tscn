@@ -10,6 +10,8 @@ albedo_color = Color(0.2808698, 0.1090145, 0.26910642, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_qted4"]
 material = SubResource("StandardMaterial3D_vxi8x")
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_bpra0"]
+
 [node name="Crafting" type="Node3D" unique_id=1125570385 node_paths=PackedStringArray("interactable") groups=["Interactable"]]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 script = ExtResource("1_pqiwq")
@@ -24,3 +26,6 @@ inv_size = 30
 metadata/_custom_type_script = "uid://0el5hcmqo0x2"
 
 [node name="PlayerInteractable" parent="." unique_id=2121824159 instance=ExtResource("3_bpra0")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerInteractable" unique_id=894815044]
+shape = SubResource("SphereShape3D_bpra0")

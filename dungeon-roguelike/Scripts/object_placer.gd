@@ -12,6 +12,8 @@ var follow_mouse: bool = false
 var current_object: Node3D
 var current_slot : InventorySlotUI = null
 
+var can_place : bool = false
+
 func _ready() -> void:
 	camera = player.camera
 	viewport_container = camera.get_parent().get_parent().get_parent()
@@ -46,29 +48,40 @@ func start_placement(slot : InventorySlotUI) -> void:
 	
 	current_object = obj.instantiate()
 	add_child(current_object)
+	current_object.set_preview(true)
 	
 	current_slot = slot
 	follow_mouse = true
 	
+	current_object.placement_area.placement_valid_changed.connect(_on_placement_valid_changed)
 #	current_object.body_entered.connect(_on_body_entered)
 
+func _on_placement_valid_changed(is_valid: bool) -> void:
+	if is_valid:
+		can_place = true
+		pass
+	else:
+		can_place = false
+		pass
+
+func can_place_in_world() -> bool:
+	if can_place and current_object != null and current_slot != null:
+		return true
+	
+	return false
 
 func place_in_world() -> void:
-	if current_object == null or current_slot == null:
-		return
+	var item : InventoryItem = current_slot.inventory.slots[current_slot.slot_index].item
 
-	var item = current_slot.inventory.slots[current_slot.slot_index].item
-
-	var placed_object = item.placeable_scene.instantiate()
+	var placed_object : Variant = item.placeable_scene.instantiate()
 	get_tree().current_scene.add_child(placed_object)
 
 	placed_object.global_transform = current_object.global_transform
 
-	current_slot.inventory.remove_item_from_slot(
-		current_slot.slot_index,
-		1
-	)
+	current_slot.inventory.remove_item_from_slot(current_slot.slot_index, 1)
+	current_object.set_preview(false)
 	hide_outline()
+	
 
 func hide_outline() -> void:
 	follow_mouse = false
@@ -79,7 +92,3 @@ func hide_outline() -> void:
 	current_object = null
 	current_slot = null
 	
-	
-	
-func _on_body_entered(body: Node3D) -> void:
-	pass

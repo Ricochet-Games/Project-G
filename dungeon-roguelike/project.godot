@@ -417,6 +417,16 @@ spell_cast={
 )]
 }
 
+[layer_names]
+
+3d_physics/layer_1="World"
+3d_physics/layer_2="Player"
+3d_physics/layer_3="Enemy"
+3d_physics/layer_5="Interactables"
+3d_physics/layer_7="Projectiles"
+3d_physics/layer_12="Placeable Items"
+3d_physics/layer_16="Ground"
+
 [navigation]
 
 3d/default_cell_size=0.1

@@ -1,4 +1,4 @@
-extends Node3D
+extends PlaceableObject
 
 @export var interactable : Interactable
 
@@ -10,3 +10,11 @@ func interact(player: Player) -> void:
 		player.inventory_ui.close()
 	else:
 		player.inventory_ui.open_crafting_table()
+
+func _enter_preview_state() -> void:
+	interactable.monitoring = false
+	interactable.monitorable = false
+
+func _exit_preview_state() -> void:
+	interactable.monitoring = true
+	interactable.monitorable = true

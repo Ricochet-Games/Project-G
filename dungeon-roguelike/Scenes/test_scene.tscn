@@ -281,6 +281,7 @@ shape = SubResource("BoxShape3D_nt6k5")
 
 [node name="Floor" type="MeshInstance3D" parent="NavigationRegion3D2/Level" unique_id=379948587]
 transform = Transform3D(2.8171418, -4.214685e-08, -2.8171418, 1.1873366e-07, 1, -1.18733645e-07, 2.8171418, -1.7763568e-15, 2.8171418, -0.11774184, -0.3684851, -0.15361641)
+layers = 32768
 mesh = SubResource("PlaneMesh_yglu3")
 
 [node name="grass_standard" parent="NavigationRegion3D2/Level/Floor" unique_id=1834418723 instance=ExtResource("6_d3awe")]

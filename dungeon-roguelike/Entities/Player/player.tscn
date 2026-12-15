@@ -58,12 +58,14 @@ albedo_color = Color(0.5549274, 0.41480064, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_nhbkt"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1931111436 node_paths=PackedStringArray("health_component", "attack_compontent", "stamina_component", "mana_component", "interact_component", "sub_viewport_container", "inv", "camera") groups=["Player"]]
+collision_layer = 2
+collision_mask = 32791
 script = ExtResource("1_4flbx")
 health_component = NodePath("HealthComponent")
 attack_compontent = NodePath("AttackComponent")
 stamina_component = NodePath("StaminaComponent")
 mana_component = NodePath("ManaComponent")
-interact_component = NodePath("ItemPickupComponent")
+interact_component = NodePath("InteractionComp")
 sub_viewport_container = NodePath("SubViewportContainer")
 inv = NodePath("Inventory")
 camera = NodePath("SubViewportContainer/SubViewport/CamRig/Camera3D")
@@ -192,11 +194,12 @@ script = ExtResource("13_vskfa")
 inv_size = 2
 metadata/_custom_type_script = "uid://0el5hcmqo0x2"
 
-[node name="ItemPickupComponent" type="Area3D" parent="." unique_id=866598945]
+[node name="InteractionComp" type="Area3D" parent="." unique_id=866598945]
 collision_layer = 2
+collision_mask = 16
 script = ExtResource("13_owvpp")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemPickupComponent" unique_id=1748209735]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionComp" unique_id=1748209735]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 shape = SubResource("SphereShape3D_yguum")
 
@@ -230,5 +233,5 @@ transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 visible = false
 mesh = SubResource("BoxMesh_nhbkt")
 
-[connection signal="area_entered" from="ItemPickupComponent" to="ItemPickupComponent" method="_on_area_entered"]
-[connection signal="area_exited" from="ItemPickupComponent" to="ItemPickupComponent" method="_on_area_exited"]
+[connection signal="area_entered" from="InteractionComp" to="InteractionComp" method="_on_area_entered"]
+[connection signal="area_exited" from="InteractionComp" to="InteractionComp" method="_on_area_exited"]

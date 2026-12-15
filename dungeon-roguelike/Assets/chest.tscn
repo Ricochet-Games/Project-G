@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c1m5iw6bjj5gd" path="res://Assets/chest.gd" id="1_vxi8x"]
 [ext_resource type="Script" uid="uid://0el5hcmqo0x2" path="res://Scripts/inventory.gd" id="2_qted4"]
 [ext_resource type="PackedScene" uid="uid://dnsyacs6q3lpb" path="res://Assets/PlayerInteractable.tscn" id="3_qted4"]
+[ext_resource type="Script" uid="uid://dkpwtgp0pfopv" path="res://Assets/placement_area.gd" id="4_raqhr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vxi8x"]
 albedo_color = Color(0.29355896, 0.14190644, 0, 1)
@@ -10,10 +11,15 @@ albedo_color = Color(0.29355896, 0.14190644, 0, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_qted4"]
 material = SubResource("StandardMaterial3D_vxi8x")
 
-[node name="Chest" type="Node3D" unique_id=1907678049 node_paths=PackedStringArray("interactable") groups=["Interactable"]]
+[sub_resource type="SphereShape3D" id="SphereShape3D_qted4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qted4"]
+
+[node name="Chest" type="Node3D" unique_id=1907678049 node_paths=PackedStringArray("interactable", "placement_area") groups=["Interactable"]]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 script = ExtResource("1_vxi8x")
 interactable = NodePath("Player_Interactable")
+placement_area = NodePath("PlacementArea")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1349080471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -25,3 +31,15 @@ inv_size = 30
 metadata/_custom_type_script = "uid://0el5hcmqo0x2"
 
 [node name="Player_Interactable" parent="." unique_id=2121824159 instance=ExtResource("3_qted4")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player_Interactable" unique_id=1014691382]
+shape = SubResource("SphereShape3D_qted4")
+
+[node name="PlacementArea" type="Area3D" parent="." unique_id=1179024540]
+collision_layer = 2048
+collision_mask = 23
+script = ExtResource("4_raqhr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementArea" unique_id=1720272198]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 0, 1.2330444, 0)
+shape = SubResource("BoxShape3D_qted4")
