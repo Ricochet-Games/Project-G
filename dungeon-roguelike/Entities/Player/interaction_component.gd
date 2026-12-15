@@ -24,7 +24,6 @@ func _on_area_entered(area: Area3D) -> void:
 
 func _on_area_exited(area: Area3D) -> void:
 	# Remove object from array if they exit the area
-	print(area)
 	if area is Interactable:
 		interactables.erase(area)
 		if closest_interactable == area:

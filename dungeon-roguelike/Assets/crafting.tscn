@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://brkd11fb7nrim" path="res://Scripts/crafting_table.gd" id="1_pqiwq"]
 [ext_resource type="Script" uid="uid://0el5hcmqo0x2" path="res://Scripts/inventory.gd" id="2_bpra0"]
-[ext_resource type="Script" uid="uid://qt7008tkaau0" path="res://Assets/interactable.gd" id="3_bpra0"]
+[ext_resource type="PackedScene" uid="uid://dnsyacs6q3lpb" path="res://Assets/PlayerInteractable.tscn" id="3_bpra0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vxi8x"]
 albedo_color = Color(0.2808698, 0.1090145, 0.26910642, 1)
@@ -10,12 +10,10 @@ albedo_color = Color(0.2808698, 0.1090145, 0.26910642, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_qted4"]
 material = SubResource("StandardMaterial3D_vxi8x")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_vxi8x"]
-
 [node name="Crafting" type="Node3D" unique_id=1125570385 node_paths=PackedStringArray("interactable") groups=["Interactable"]]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 script = ExtResource("1_pqiwq")
-interactable = NodePath("Interactable")
+interactable = NodePath("PlayerInteractable")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1349080471]
 mesh = SubResource("BoxMesh_qted4")
@@ -25,9 +23,4 @@ script = ExtResource("2_bpra0")
 inv_size = 30
 metadata/_custom_type_script = "uid://0el5hcmqo0x2"
 
-[node name="Interactable" type="Area3D" parent="." unique_id=2002048176]
-script = ExtResource("3_bpra0")
-metadata/_custom_type_script = "uid://qt7008tkaau0"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=1396626610]
-shape = SubResource("BoxShape3D_vxi8x")
+[node name="PlayerInteractable" parent="." unique_id=2121824159 instance=ExtResource("3_bpra0")]
