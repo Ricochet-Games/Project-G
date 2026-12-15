@@ -54,15 +54,11 @@ func start_placement(slot : InventorySlotUI) -> void:
 	follow_mouse = true
 	
 	current_object.placement_area.placement_valid_changed.connect(_on_placement_valid_changed)
-#	current_object.body_entered.connect(_on_body_entered)
-
+	current_object.apply_shader()
+	
 func _on_placement_valid_changed(is_valid: bool) -> void:
-	if is_valid:
-		can_place = true
-		pass
-	else:
-		can_place = false
-		pass
+	current_object.update_shader_color(is_valid)
+	can_place = is_valid
 
 func can_place_in_world() -> bool:
 	if can_place and current_object != null and current_slot != null:
@@ -85,7 +81,8 @@ func place_in_world() -> void:
 
 func hide_outline() -> void:
 	follow_mouse = false
-
+	current_object.remove_shader()
+	
 	if current_object != null:
 		current_object.queue_free()
 

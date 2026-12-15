@@ -5,11 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://dnsyacs6q3lpb" path="res://Assets/PlayerInteractable.tscn" id="3_qted4"]
 [ext_resource type="Script" uid="uid://dkpwtgp0pfopv" path="res://Assets/placement_area.gd" id="4_raqhr"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vxi8x"]
-albedo_color = Color(0.29355896, 0.14190644, 0, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v4xxc"]
+albedo_color = Color(0.40474978, 0.19113913, 0.073377155, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_qted4"]
-material = SubResource("StandardMaterial3D_vxi8x")
+[sub_resource type="BoxMesh" id="BoxMesh_raqhr"]
+material = SubResource("StandardMaterial3D_v4xxc")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qted4"]
 
@@ -21,9 +21,9 @@ script = ExtResource("1_vxi8x")
 interactable = NodePath("Player_Interactable")
 placement_area = NodePath("PlacementArea")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1349080471]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("BoxMesh_qted4")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1554183873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.514801, 0)
+mesh = SubResource("BoxMesh_raqhr")
 
 [node name="Inventory" type="Node" parent="." unique_id=302510738]
 script = ExtResource("2_qted4")
