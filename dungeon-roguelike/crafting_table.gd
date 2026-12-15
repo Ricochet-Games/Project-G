@@ -1,4 +1,9 @@
-extends Area3D
+extends Node3D
+
+@export var interactable : Interactable
+
+func _ready() -> void:
+	interactable.interacted.connect(interact)
 
 func interact(player: Player) -> void:
 	if player.inventory_ui.is_open:

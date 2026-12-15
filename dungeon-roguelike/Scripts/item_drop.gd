@@ -1,8 +1,14 @@
-extends Area3D
+extends Node3D
 class_name ItemDrop
+
 
 @export var itemData: InventoryItem
 @export var amount : int = 1
+
+@export var interactable : Interactable
+
+func _ready() -> void:
+	interactable.interacted.connect(interact)
 
 func interact(player: Player) -> void:
 	player.collect(itemData, amount, self)

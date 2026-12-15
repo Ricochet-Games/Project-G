@@ -2,18 +2,24 @@
 
 [ext_resource type="Script" uid="uid://dw7yhb1qk478r" path="res://Scripts/item_drop.gd" id="1_yymef"]
 [ext_resource type="Resource" uid="uid://c5yh5gydiwgvc" path="res://Resources/Inventory/Items/test_item.tres" id="2_175s0"]
+[ext_resource type="Script" uid="uid://qt7008tkaau0" path="res://Assets/interactable.gd" id="3_rg2m1"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_yguum"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_yguum"]
 
-[node name="ItemDrop" type="Area3D" unique_id=382191950 groups=["Interactable"]]
+[node name="ItemDrop" type="Node3D" unique_id=1855611800 node_paths=PackedStringArray("interactable") groups=["Interactable"]]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 script = ExtResource("1_yymef")
 itemData = ExtResource("2_175s0")
+interactable = NodePath("Area3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1349080471]
 mesh = SubResource("SphereMesh_yguum")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1396626610]
+[node name="Area3D" type="Area3D" parent="." unique_id=1825145504]
+script = ExtResource("3_rg2m1")
+metadata/_custom_type_script = "uid://qt7008tkaau0"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1396626610]
 shape = SubResource("SphereShape3D_yguum")
