@@ -1,7 +1,10 @@
 extends Node3D
 
+@export_group("Referances")
 @export var camera: Camera3D
 @export var target: CharacterBody3D
+
+@export_group("Settings")
 @export var follow_speed: float = 5.0
 @export var offset: Vector3 = Vector3(0, 0, 0)
 

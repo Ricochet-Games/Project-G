@@ -1,17 +1,19 @@
 extends Node3D
 class_name ObjectPlacer
 
+@export_group("References")
 @export var player: Player
-@export var height_offset: float = 0.0
-@export var mouse_y_offset: float = 30.0
-
 var camera: Camera3D
 var viewport_container: SubViewportContainer
 
-var follow_mouse: bool = false
+@export_group("Settings")
+@export var height_offset: float = 0.0
+@export var mouse_y_offset: float = 30.0
+
+
 var current_object: Node3D
 var current_slot : InventorySlotUI = null
-
+var follow_mouse: bool = false
 var can_place : bool = false
 
 func _ready() -> void:

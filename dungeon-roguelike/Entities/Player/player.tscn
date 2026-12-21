@@ -46,12 +46,12 @@ material = SubResource("ShaderMaterial_ynk8g")
 flip_faces = true
 size = Vector2(2, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7vbvf"]
-
 [sub_resource type="BoxMesh" id="BoxMesh_kbf48"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0d4hx"]
 albedo_color = Color(0.5549274, 0.41480064, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7vbvf"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_yguum"]
 
@@ -142,10 +142,6 @@ transform = Transform3D(0.7094724, -3.2358955e-08, -0.7047333, -0.35236675, 0.86
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_r8fok")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=518295535]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
-shape = SubResource("BoxShape3D_7vbvf")
-
 [node name="EquipentHandler" type="Node" parent="." unique_id=2110319129]
 script = ExtResource("5_01a4e")
 
@@ -158,6 +154,10 @@ surface_material_override/0 = SubResource("StandardMaterial3D_0d4hx")
 transform = Transform3D(0.6323484, 0, 0, 0, 0.6323484, 0, 0, 0, 0.6323484, 0.56435215, 0, 0)
 mesh = SubResource("BoxMesh_kbf48")
 surface_material_override/0 = SubResource("StandardMaterial3D_0d4hx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=518295535]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+shape = SubResource("BoxShape3D_7vbvf")
 
 [node name="AttackComponent" type="Node3D" parent="." unique_id=458938524 node_paths=PackedStringArray("equipment_handler", "stamina_component", "mana_component", "combo_timer", "defensive_stance_timer", "stamina_drain_timer", "attack_pivot")]
 script = ExtResource("7_7a1se")
