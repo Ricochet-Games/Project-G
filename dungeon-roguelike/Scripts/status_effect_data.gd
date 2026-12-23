@@ -23,7 +23,8 @@ enum StackPolicy {
 @export var refresh_duration_when_stacking: bool = true
 
 @export_group("Behaviors")
-## Something something array
+@export var behaviors: Array[StatusEffectBehavior] = []
+
 
 func is_valid() -> bool:
 	return not id.is_empty() and duration >= -1.0 and max_stacks >= 1 and tick_interval >= 0.0
