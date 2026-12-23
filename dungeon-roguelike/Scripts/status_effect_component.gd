@@ -73,6 +73,9 @@ func remove_effect(effect_id: StringName) -> bool:
 	effect_removed.emit(effect_id)
 	return true
 
+## Maybe want a wrapped function that has effect count as a parameter
+## So you can add more than 1 in 1 call - it would just call apply_effect with a for loop or smthing
+## Could also just do that in the calling script but I think here would be better
 func apply_effect(effect_data: StatusEffectData, source: Node = null) -> StatusEffectInstance:
 	if effect_data == null or not effect_data.is_valid():
 		return null
@@ -111,9 +114,13 @@ func handle_existing_effect(effect_data: StatusEffectData, source: Node) -> Stat
 				
 		StatusEffectData.StackPolicy.ADD:
 			var previous_stacks: int = instance.current_stacks
-			## something something maybe add something if you hit over max stacks for some effects
-			## like a damage pop/burst after 3 stacks applied idk 
-			instance.current_stacks = mini(instance.current_stacks + 1, effect_data.max_stacks)
+			var new_stacks: int = previous_stacks + 1
+			
+			if new_stacks > effect_data.max_stacks:
+				instance.current_stacks = effect_data.max_stacks
+				effect_data.on_exceeding_max_stacks(affected_entity, instance)
+			else:
+				instance.current_stacks = new_stacks
 
 			if effect_data.refresh_duration_when_stacking:
 				instance.remaining_duration = effect_data.duration
