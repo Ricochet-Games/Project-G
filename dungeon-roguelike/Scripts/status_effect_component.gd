@@ -73,9 +73,20 @@ func remove_effect(effect_id: StringName) -> bool:
 	effect_removed.emit(effect_id)
 	return true
 
-## Maybe want a wrapped function that has effect count as a parameter
-## So you can add more than 1 in 1 call - it would just call apply_effect with a for loop or smthing
-## Could also just do that in the calling script but I think here would be better
+func apply_multiple_effect(effect_data: StatusEffectData, amount: int, source: Node = null) -> Array[StatusEffectInstance]:
+	var instances: Array[StatusEffectInstance] = []
+
+	if amount <= 0:
+		return instances
+
+	for i in range(amount):
+		var instance := apply_effect(effect_data, source)
+
+		if instance != null:
+			instances.append(instance)
+
+	return instances
+
 func apply_effect(effect_data: StatusEffectData, source: Node = null) -> StatusEffectInstance:
 	if effect_data == null or not effect_data.is_valid():
 		return null
