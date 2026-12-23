@@ -3,9 +3,13 @@
 [ext_resource type="Script" uid="uid://p8iw5k8xkbyi" path="res://Scripts/SpellCasting/spell_casting_manager.gd" id="1_pmu4q"]
 [ext_resource type="PackedScene" uid="uid://b4wnbviojmhm8" path="res://Assets/spell_circle.tscn" id="2_1k8vh"]
 [ext_resource type="Script" uid="uid://mgi2k00tte12" path="res://Assets/UI/Spellcasting/ui_augments.gd" id="3_fywsd"]
+[ext_resource type="Texture2D" uid="uid://dcxhemwewhrv7" path="res://Assets/UI/Spellcasting/Spell Circle Sprites/casting-right-pane.png" id="4_fywsd"]
 [ext_resource type="PackedScene" uid="uid://xp1es14gu0cs" path="res://Assets/UI/Spellcasting/ui_augment_slot.tscn" id="4_k1gdm"]
 [ext_resource type="Resource" uid="uid://ctsof5cfuc254" path="res://Resources/SpellCasting/Augments/split_augment.tres" id="5_fywsd"]
 [ext_resource type="Script" uid="uid://bwmo8hlpn218k" path="res://Assets/UI/Spellcasting/casting_mouse_container.gd" id="5_k1gdm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r50e7"]
+texture = ExtResource("4_fywsd")
 
 [node name="SpellCastingUI" type="Control" unique_id=545222661 node_paths=PackedStringArray("augment_slots")]
 layout_mode = 3
@@ -25,6 +29,11 @@ size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("1_pmu4q")
 augment_slots = [NodePath("SpellCircle/Augments_1/AugmentUISlot"), NodePath("SpellCircle/Augments_1/AugmentUISlot2"), NodePath("SpellCircle/Augments_1/AugmentUISlot3"), NodePath("SpellCircle/Augments_1/AugmentUISlot4"), NodePath("SpellCircle/Augments_1/AugmentUISlot5"), NodePath("SpellCircle/Augments_1/AugmentUISlot6"), NodePath("SpellCircle/Augments_1/AugmentUISlot7"), NodePath("SpellCircle/Augments_1/AugmentUISlot8")]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1270309652]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="SpellCircle" parent="." unique_id=1121701569 instance=ExtResource("2_1k8vh")]
 layout_mode = 1
@@ -65,6 +74,7 @@ slot_type = 1
 slot_type = 1
 
 [node name="AugmentContainer" type="Panel" parent="SpellCircle/Augments_1" index="8" unique_id=426950174]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -79,8 +89,10 @@ grow_horizontal = 0
 grow_vertical = 2
 pivot_offset = Vector2(100, 340)
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_r50e7")
 
 [node name="Slots" type="Control" parent="SpellCircle/Augments_1/AugmentContainer" unique_id=926700371]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -185,7 +197,6 @@ grow_horizontal = 2
 scale = Vector2(1, 1)
 
 [node name="MouseContainer" type="Control" parent="." unique_id=1484741356]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
