@@ -371,6 +371,7 @@ script = ExtResource("9_yglu3")
 
 [node name="Hitbox" parent="Timed Attack" unique_id=1108881074 instance=ExtResource("10_yglu3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.949399, -0.24360704, 2.0394962)
+collision_mask = 2
 monitoring = true
 
 [node name="WaitTimer" type="Timer" parent="Timed Attack" unique_id=1889548899]
