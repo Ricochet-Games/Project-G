@@ -1,28 +1,29 @@
 extends CharacterBody3D
 class_name Player
 
+@export_group("Stats")
 @export var speed: float = 5.0
 @export var player_rotation_speed: float = 0.1
 
+@export_group("References")
+@export_subgroup("Components")
 @export var health_component: HealthComponent
 @export var attack_compontent: AttackComponent 
 @export var stamina_component: StaminaComponent
 @export var mana_component: ManaComponent
+@export var status_component: StatusEffectComponent
 @export var interact_component: InteractComponent
 
+@export_subgroup("")
 @export var sub_viewport_container: SubViewportContainer
-
 @export var inv: Inventory
 @onready var inventory_ui: Control = $CanvasLayer/InventoryUI
-
-
-
 @onready var nameplate: Label3D = $Nameplate
-
-@export var state : PlayerState = PlayerState.IDLE 
-	
 @export var camera : Camera3D
 
+
+@export_group("")
+@export var state : PlayerState = PlayerState.IDLE 
 @onready var item_pool: ItemPool = get_tree().current_scene.find_child("ItemPool", true, false)
 
 signal blocked(stamina_used: int, mana_used: int) 
