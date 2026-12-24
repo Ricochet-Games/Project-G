@@ -91,8 +91,9 @@ script = ExtResource("3_x2ivp")
 script = ExtResource("3_x1y6q")
 attack_component = NodePath("../AttackComponent")
 
-[node name="StatusEffectComponent" type="Node" parent="." unique_id=1879919406]
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=1879919406 node_paths=PackedStringArray("affected_entity")]
 script = ExtResource("17_vskfa")
+affected_entity = NodePath("..")
 metadata/_custom_type_script = "uid://b3xwsyvy10pbu"
 
 [node name="StaminaComponent" type="Node" parent="." unique_id=135193112 node_paths=PackedStringArray("attack_component")]
