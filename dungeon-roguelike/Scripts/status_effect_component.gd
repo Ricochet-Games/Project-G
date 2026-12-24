@@ -105,6 +105,7 @@ func apply_effect(effect_data: StatusEffectData, source: Node = null) -> StatusE
 			behavior.on_applied(affected_entity, instance)
 
 	effect_applied.emit(instance)
+	print("applied")
 	return instance
 
 
@@ -124,12 +125,15 @@ func handle_existing_effect(effect_data: StatusEffectData, source: Node) -> Stat
 				instance.remaining_duration = effect_data.duration
 				
 		StatusEffectData.StackPolicy.ADD:
+			print("added")
 			var previous_stacks: int = instance.current_stacks
 			var new_stacks: int = previous_stacks + 1
 			
 			if new_stacks > effect_data.max_stacks:
 				instance.current_stacks = effect_data.max_stacks
-				effect_data.on_exceeding_max_stacks(affected_entity, instance)
+				for behavior: StatusEffectBehavior in effect_data.behaviors:
+					if behavior != null:
+						behavior.on_exceeding_max_stacks(affected_entity, instance)
 			else:
 				instance.current_stacks = new_stacks
 
