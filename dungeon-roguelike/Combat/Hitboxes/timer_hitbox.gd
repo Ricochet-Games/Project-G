@@ -2,7 +2,7 @@ extends Node
 
 @onready var wait_timer: Timer = $WaitTimer
 @onready var active_timer: Timer = $ActiveTimer
-@onready var hitbox: Hitbox = $Hitbox
+@onready var hitbox: Variant = $Hitbox
 
 @export var damage : float = 10
 
