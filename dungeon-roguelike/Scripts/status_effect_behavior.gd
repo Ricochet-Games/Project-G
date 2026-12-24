@@ -14,7 +14,7 @@ func on_tick(_target: Node, _instance: StatusEffectInstance) -> void:
 func on_stacks_changed(_target: Node, _instance: StatusEffectInstance, _previous_stacks: int) -> void:
 	pass
 
-func on_max_stacks(_target: Node, _instance: StatusEffectInstance) -> void:
+func on_exceeding_max_stacks(_target: Node, _instance: StatusEffectInstance) -> void:
 	pass
 
 func on_removed(_target: Node, _instance: StatusEffectInstance) -> void:
