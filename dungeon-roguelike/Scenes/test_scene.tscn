@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://chj3nvrekk2ix" path="res://Assets/World/Column2.glb" id="16_i0miu"]
 [ext_resource type="PackedScene" uid="uid://ccvkuiwglpwft" path="res://Assets/World/Path.glb" id="17_6bfml"]
 [ext_resource type="PackedScene" uid="uid://ce8jgd4aswh0j" path="res://Assets/World/PathCenter.glb" id="18_0g4ye"]
+[ext_resource type="Script" uid="uid://dtjeo8c0xi4l3" path="res://Scripts/effect_giving_box.gd" id="18_soh27"]
+[ext_resource type="Resource" uid="uid://cshvtbjtkyp7k" path="res://Resources/bleeding.tres" id="19_soh27"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_hb2xm"]
 vertices = PackedVector3Array(-0.093135834, -0.27356073, -1.6833715, -0.093135834, -0.27356073, -1.1833715, 0.40686417, -0.27356073, -0.93337154, 1.4068642, -0.27356073, -1.4333715, 1.6568642, -0.27356073, -2.9333715, 8.656864, -0.27356073, 4.5666285, 0.40686417, -0.073560745, 0.066628456, 1.5854359, -0.27356073, 0.709486, -6.843136, -0.27356073, -6.9333715, -2.3431358, -0.27356073, -2.9333715, -2.0931358, -0.27356073, -3.4333715, 13.406864, -0.27356073, 0.066628456, 13.406864, -0.27356073, -0.43337154, 0.15686417, -0.27356073, -13.683372, -0.34313583, -0.27356073, -13.683372, -0.84313583, -0.27356073, -1.1833715, -2.0931358, -0.27356073, -1.6833715, -0.34313583, -0.27356073, 0.81662846, -1.5931358, -0.27356073, 0.56662846, -13.593136, -0.27356073, 0.066628456, -0.34313583, -0.27356073, 13.316628, 0.15686417, -0.27356073, 13.316628, -1.5931358, -0.27356073, -0.43337154, -13.593136, -0.27356073, -0.43337154)
@@ -373,6 +375,8 @@ script = ExtResource("9_yglu3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.949399, -0.24360704, 2.0394962)
 collision_mask = 2
 monitoring = true
+script = ExtResource("18_soh27")
+effect = ExtResource("19_soh27")
 
 [node name="WaitTimer" type="Timer" parent="Timed Attack" unique_id=1889548899]
 one_shot = true
