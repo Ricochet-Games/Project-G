@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://p8iw5k8xkbyi" path="res://Scripts/SpellCasting/spell_casting_manager.gd" id="1_pmu4q"]
 [ext_resource type="PackedScene" uid="uid://b4wnbviojmhm8" path="res://Assets/spell_circle.tscn" id="2_1k8vh"]
+[ext_resource type="Texture2D" uid="uid://dfsp4hco11nwg" path="res://Assets/UI/Spellcasting/Spell Circle Sprites/casting-ui.png" id="2_4em5x"]
 [ext_resource type="Script" uid="uid://mgi2k00tte12" path="res://Assets/UI/Spellcasting/ui_augments.gd" id="3_fywsd"]
+[ext_resource type="Texture2D" uid="uid://cux3hooel1fal" path="res://Assets/UI/Spellcasting/Spell Circle Sprites/casting-top-pane.png" id="3_mlscv"]
 [ext_resource type="Texture2D" uid="uid://dcxhemwewhrv7" path="res://Assets/UI/Spellcasting/Spell Circle Sprites/casting-right-pane.png" id="4_fywsd"]
 [ext_resource type="PackedScene" uid="uid://xp1es14gu0cs" path="res://Assets/UI/Spellcasting/ui_augment_slot.tscn" id="4_k1gdm"]
 [ext_resource type="Resource" uid="uid://ctsof5cfuc254" path="res://Resources/SpellCasting/Augments/split_augment.tres" id="5_fywsd"]
@@ -30,12 +32,56 @@ mouse_filter = 2
 script = ExtResource("1_pmu4q")
 augment_slots = [NodePath("SpellCircle/Augments_1/AugmentUISlot"), NodePath("SpellCircle/Augments_1/AugmentUISlot2"), NodePath("SpellCircle/Augments_1/AugmentUISlot3"), NodePath("SpellCircle/Augments_1/AugmentUISlot4"), NodePath("SpellCircle/Augments_1/AugmentUISlot5"), NodePath("SpellCircle/Augments_1/AugmentUISlot6"), NodePath("SpellCircle/Augments_1/AugmentUISlot7"), NodePath("SpellCircle/Augments_1/AugmentUISlot8")]
 
-[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1270309652]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Background" type="NinePatchRect" parent="." unique_id=1270309652]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -431.0
+offset_top = -300.0
+offset_right = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+texture = ExtResource("2_4em5x")
+
+[node name="SpellSlotPanel" type="NinePatchRect" parent="Background" unique_id=1315639228]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.5
+offset_top = -120.0
+offset_right = 82.5
+offset_bottom = -83.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_mlscv")
+
+[node name="ModifierPanel" type="NinePatchRect" parent="Background" unique_id=747557244]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 106.5
+offset_top = -120.0
+offset_right = 179.5
+offset_bottom = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_fywsd")
 
 [node name="SpellCircle" parent="." unique_id=1121701569 instance=ExtResource("2_1k8vh")]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
